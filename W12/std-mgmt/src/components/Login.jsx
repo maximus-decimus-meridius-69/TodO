@@ -5,9 +5,9 @@ const Login=()=>{
     const[password,setPassword]=useState('')
     
         return (
-            <div>
+            <div >
             <h2>Login</h2>
-            <form>
+            <form action='/contact'>
                 <input type="text" placeholder='Username' value={username} onChange={(e)=>setUsername(e.target.value)}/>
                 <input type='password' placeholder='Password' value={password} onChange={(e)=>setPassword(e.target.value)}/>
                 <button type='submit'>Login</button>

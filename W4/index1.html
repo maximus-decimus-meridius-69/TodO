@@ -30,7 +30,7 @@
         }
 
         const renderChart=({labels,temperatures})=>{
-            const ctx=document.getElementById('weatherChart').getContext('2d')
+            const ctx=document.getElementById('weatherChart')
             new Chart(ctx,{
                 type:'line',
                 data:{
@@ -42,7 +42,6 @@
                         borderWidth:2,
                         fill:false,
                         tension:0.3
-
                     }]
                 }
             })

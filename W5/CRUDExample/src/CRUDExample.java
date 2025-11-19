@@ -16,7 +16,6 @@ public class CRUDExample {
             readRecords(conn);
             deleteRecord(conn, 1);
             readRecords(conn);
-
         } catch (SQLException e) {
             e.printStackTrace();
         }

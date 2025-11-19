@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to NNRG e-Book's website</title>
+<script>
+function validate() {
+    const form = document.getElementById("regForm");
+    const uname = form.username.value;
+    if (uname.length <= 0) {
+        alert("Please Enter UserName");
+        form.username.focus();
+        return false;
+    }
+    if (uname.length < 8) {
+        alert("Username must be at least 8 characters long");
+        form.username.focus();
+        return false;
+    }
+    const pwd = form.password.value;
+    if (pwd.length <= 0) {
+        alert("Please Enter password");
+        form.password.focus();
+        return false;
+    }
+    if (pwd.length < 6) {
+        alert("Password must be at least 6 characters long");
+        form.password.focus();
+        return false;
+    }
+    const email = form.email.value;
+    if (email.length <= 0) {
+        alert("Please Enter email");
+        form.email.focus();
+        return false;
+    }
+    if (email.indexOf("@") === -1) {
+        alert("Please enter a valid Email ID (must contain @)");
+        form.email.focus();
+        return false;
+    }
+    const phno = form.phno.value;
+    if (phno.length <= 0) {
+        alert("Please Enter Phone Number");
+        form.phno.focus();
+        return false;
+    }
+    if (isNaN(phno) || phno.length !== 10) {
+        alert("Please Enter a valid 10-digit Phone Number (digits only)");
+        form.phno.focus();
+        return false;
+    }
+    
+    let isGenderChecked = false;
+    for(let i = 0; i < form.gen.length; i++) {
+        if(form.gen[i].checked) {
+            isGenderChecked = true;
+            break;
+        }
+    }
+    if (!isGenderChecked) {
+        alert("Please choose a Gender");
+        return false;
+    }
+    if (form.address.value.length <= 0) {
+        alert("Please Enter address");
+        form.address.focus();
+        return false;
+    }
+    alert("Registration Successful");
+    return true;
+}
+</script>
+</head>
+<body>
+    <center><br>
+    <h3>Registration Form </h3>
+    <br/>
+    <form name="f1" id="regForm"> 
+
+        User Name:* <input type="text" name="username" id="username"><br><br>
+        Password:* <input type="password" name="password" id="password"><br><br>
+        Email ID:* <input type="text" name="email" id="email"><br><br>
+        Phone Number:* <input type="text" name="phno" id="phno"><br><br>
+        Gender:*
+        <input type="radio" name="gen" value="Male">Male
+        <input type="radio" name="gen" value="Female">Female<br><br>
+        Address:*<br>
+        <textarea name="address" id="address"></textarea><br><br>
+        <input type="button" value="SUBMIT" onclick="validate()">
+        <input type="reset" value="RESET"><br><br>
+    </form>
+    </center>
+</body>
+</html>
